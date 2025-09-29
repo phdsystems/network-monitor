@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Network Monitor - Wireshark Powered</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/enhanced.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Enhanced Network Monitor</h1>
+            <p class="subtitle">Professional network analysis with Wireshark C++ core</p>
+            <div id="cppStatus" class="cpp-status"></div>
+        </header>
+
+        <div class="control-panel">
+            <button id="startBtn" class="btn btn-primary">
+                <span class="icon">▶</span> Start Monitoring
+            </button>
+            <button id="stopBtn" class="btn btn-secondary" disabled>
+                <span class="icon">⏸</span> Stop Monitoring
+            </button>
+            <button id="clearBtn" class="btn btn-warning">
+                <span class="icon">🗑</span> Clear Data
+            </button>
+            <select id="interfaceSelect" class="interface-select">
+                <option value="any">All Network Interfaces</option>
+            </select>
+            <div class="filter-controls">
+                <input type="text" id="filterInput" placeholder="Enter Wireshark filter..." class="filter-input">
+                <button id="applyFilterBtn" class="btn btn-info">Apply Filter</button>
+            </div>
+        </div>
+
+        <!-- Advanced Features Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="overview">Overview</button>
+            <button class="tab-button" data-tab="streams">Stream Analysis</button>
+            <button class="tab-button" data-tab="hierarchy">Protocol Hierarchy</button>
+            <button class="tab-button" data-tab="conversations">Conversations</button>
+            <button class="tab-button" data-tab="expert">Expert Info</button>
+            <button class="tab-button" data-tab="io-graph">IO Graph</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-pane active">
+                <div class="dashboard">
+                    <div class="card">
+                        <h2>📊 Traffic Distribution</h2>
+                        <div class="chart-container">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                        <div id="trafficSummary" class="traffic-summary"></div>
+                    </div>
+
+                    <div class="card">
+                        <h2>📝 Live Packet Analysis</h2>
+                        <div id="activities" class="activities-container enhanced">
+                            <div class="no-data">Start monitoring to see detailed packet analysis</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>🔔 Expert Alerts</h2>
+                        <div id="alerts" class="alerts-container">
+                            <div class="no-data">No expert alerts yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stream Analysis Tab -->
+            <div id="streams" class="tab-pane">
+                <div class="card full-width">
+                    <h2>🔄 TCP/HTTP Stream Following</h2>
+                    <div class="stream-controls">
+                        <select id="streamSelect" class="stream-select">
+                            <option value="">Select a stream...</option>
+                        </select>
+                        <button id="followTcpBtn" class="btn btn-primary">Follow TCP Stream</button>
+                        <button id="followHttpBtn" class="btn btn-primary">Follow HTTP Stream</button>
+                    </div>
+                    <pre id="streamContent" class="stream-content">Select a stream to analyze...</pre>
+                </div>
+            </div>
+
+            <!-- Protocol Hierarchy Tab -->
+            <div id="hierarchy" class="tab-pane">
+                <div class="card full-width">
+                    <h2>📊 Protocol Hierarchy Statistics</h2>
+                    <div id="hierarchyChart" class="chart-container">
+                        <canvas id="protocolHierarchyChart"></canvas>
+                    </div>
+                    <table id="hierarchyTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Protocol</th>
+                                <th>Packets</th>
+                                <th>Bytes</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="4" class="no-data">No data available</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Conversations Tab -->
+            <div id="conversations" class="tab-pane">
+                <div class="card full-width">
+                    <h2>💬 Network Conversations</h2>
+                    <table id="conversationsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Address A</th>
+                                <th>Port A</th>
+                                <th>Address B</th>
+                                <th>Port B</th>
+                                <th>Packets</th>
+                                <th>Bytes</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="7" class="no-data">No conversations captured</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Expert Info Tab -->
+            <div id="expert" class="tab-pane">
+                <div class="card full-width">
+                    <h2>🔍 Expert Analysis</h2>
+                    <div class="expert-filters">
+                        <button class="expert-filter active" data-severity="all">All</button>
+                        <button class="expert-filter" data-severity="error">Errors</button>
+                        <button class="expert-filter" data-severity="warning">Warnings</button>
+                        <button class="expert-filter" data-severity="note">Notes</button>
+                        <button class="expert-filter" data-severity="chat">Chat</button>
+                    </div>
+                    <div id="expertInfo" class="expert-info-container">
+                        <div class="no-data">No expert analysis available</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IO Graph Tab -->
+            <div id="io-graph" class="tab-pane">
+                <div class="card full-width">
+                    <h2>📈 IO Graph</h2>
+                    <div class="chart-container" style="height: 400px;">
+                        <canvas id="ioGraphChart"></canvas>
+                    </div>
+                    <div class="io-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Peak Throughput:</span>
+                            <span id="peakThroughput" class="stat-value">0 Mbps</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Average Throughput:</span>
+                            <span id="avgThroughput" class="stat-value">0 Mbps</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Packets:</span>
+                            <span id="totalPackets" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/enhanced_app.js') }}"></script>
+</body>
+</html>

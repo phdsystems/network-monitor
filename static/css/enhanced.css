@@ -1,0 +1,272 @@
+/* Enhanced styles for Wireshark C++ features */
+
+.cpp-status {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    margin-left: 20px;
+    font-weight: 600;
+}
+
+.cpp-status.available {
+    background: #4CAF50;
+    color: white;
+}
+
+.cpp-status.unavailable {
+    background: #FF5722;
+    color: white;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.filter-input {
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    width: 300px;
+    font-family: 'Courier New', monospace;
+}
+
+.btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+/* Tabs */
+.tabs {
+    background: white;
+    padding: 0;
+    border-radius: 15px 15px 0 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    display: flex;
+    overflow-x: auto;
+}
+
+.tab-button {
+    padding: 15px 25px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #666;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.tab-button:hover {
+    background: #f5f5f5;
+}
+
+.tab-button.active {
+    color: #667eea;
+    border-bottom: 3px solid #667eea;
+    background: #f8f9fa;
+}
+
+.tab-content {
+    background: white;
+    padding: 20px;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Enhanced packet display */
+.activities-container.enhanced .activity-item {
+    display: grid;
+    grid-template-columns: 60px 80px 1fr auto 100px;
+    gap: 10px;
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.packet-number {
+    color: #667eea;
+    font-weight: bold;
+}
+
+.protocol-stack {
+    color: #666;
+    font-size: 0.85em;
+}
+
+/* Stream Analysis */
+.stream-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stream-select {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.stream-content {
+    background: #1e1e1e;
+    color: #00ff00;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    max-height: 500px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+/* Data Tables */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.data-table thead {
+    background: #f8f9fa;
+}
+
+.data-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.data-table tbody tr:hover {
+    background: #f5f5f5;
+}
+
+/* Expert Info */
+.expert-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.expert-filter {
+    padding: 8px 16px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.expert-filter.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.expert-info-container {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.expert-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+.expert-item.error {
+    border-color: #dc3545;
+    background: #ffebee;
+}
+
+.expert-item.warning {
+    border-color: #ffc107;
+    background: #fff8e1;
+}
+
+.expert-item.note {
+    border-color: #17a2b8;
+    background: #e0f7fa;
+}
+
+.expert-item.chat {
+    border-color: #28a745;
+    background: #e8f5e9;
+}
+
+/* IO Graph */
+.io-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+/* Conversations */
+.conversation-row {
+    cursor: pointer;
+}
+
+.conversation-row:hover {
+    background: #e3f2fd !important;
+}
+
+/* Loading indicator */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

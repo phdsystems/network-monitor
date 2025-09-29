@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Monitor - Simple & Clear</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Network Monitor</h1>
+            <p class="subtitle">See what's happening on your network in simple terms</p>
+        </header>
+
+        <div class="control-panel">
+            <button id="startBtn" class="btn btn-primary">
+                <span class="icon">▶</span> Start Monitoring
+            </button>
+            <button id="stopBtn" class="btn btn-secondary" disabled>
+                <span class="icon">⏸</span> Stop Monitoring
+            </button>
+            <button id="clearBtn" class="btn btn-warning">
+                <span class="icon">🗑</span> Clear Data
+            </button>
+            <select id="interfaceSelect" class="interface-select">
+                <option value="any">All Network Interfaces</option>
+            </select>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">Status:</span>
+                <span id="status" class="status-value">Not Monitoring</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Total Sent:</span>
+                <span id="totalSent" class="status-value">0 B</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Total Received:</span>
+                <span id="totalReceived" class="status-value">0 B</span>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <h2>📊 What's Using Your Network?</h2>
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+                <div id="trafficSummary" class="traffic-summary"></div>
+            </div>
+
+            <div class="card">
+                <h2>🔔 Important Alerts</h2>
+                <div id="alerts" class="alerts-container">
+                    <div class="no-data">No alerts yet - your network looks good!</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📝 Recent Activity</h2>
+                <div id="activities" class="activities-container">
+                    <div class="no-data">Start monitoring to see network activity</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>💡 Quick Insights</h2>
+                <div id="insights" class="insights-container">
+                    <div class="insight-item">
+                        <span class="insight-icon">🌐</span>
+                        <div>
+                            <strong>Web Browsing</strong>
+                            <p>Normal website visits and loading</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">📺</span>
+                        <div>
+                            <strong>Video Streaming</strong>
+                            <p>Netflix, YouTube, and other video services</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">📁</span>
+                        <div>
+                            <strong>File Transfer</strong>
+                            <p>Downloading or uploading files</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">🔧</span>
+                        <div>
+                            <strong>System</strong>
+                            <p>Background network operations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
